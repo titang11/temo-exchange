@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#073B3A">
 <title>TEMO EXCHANGE — Agricultural Marketplace</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css'"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin="" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js'"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 :root{--green:#123d2d;--green2:#1d5b40;--gold:#e4b84f;--cream:#f7f5ee;--paper:#fffefb;--ink:#17261e;--muted:#748078;--line:#e4e8df;--red:#a34b3d;--shadow:0 16px 45px rgba(20,50,35,.08)}
@@ -654,6 +654,73 @@ hr,.divider{border-color:rgba(220,232,240,.16)!important}
 #overviewGeoMap .leaflet-popup-content a,#geoMap .leaflet-popup-content a{color:#dcebf3;font-weight:800}
 #overviewGeoMap .leaflet-control-zoom a,#geoMap .leaflet-control-zoom a{background:#172326;color:#fff;border-color:#60717b}
 @media(max-width:720px){.temo-overview-map-section{margin:22px 0 28px}.temo-overview-map{height:390px;border-radius:17px}.temo-map-legend{gap:10px}}
+
+/* TEMO 2026 refurbishment — graphite chrome glass, mobile-first.
+   Presentation layer only. Existing data flows, permissions and trade rules remain intact. */
+:root{
+ --green:#14252f;--green2:#8fb9c9;--gold:#d7e2e9;--cream:#0a1118;
+ --paper:rgba(25,37,47,.78);--ink:#e8eef2;--muted:#a3b2bc;
+ --line:rgba(211,226,235,.16);--shadow:0 22px 58px rgba(0,0,0,.34);
+ --temo-glass:rgba(23,35,45,.72);--temo-glass-strong:rgba(31,45,56,.9);
+}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{color:#e8eef2;background:radial-gradient(ellipse at 8% 0%,rgba(76,119,137,.22),transparent 34%),radial-gradient(ellipse at 96% 16%,rgba(65,94,115,.2),transparent 31%),linear-gradient(145deg,#0a1118 0%,#111d27 52%,#0b151d 100%);background-attachment:fixed}
+.topbar{background:linear-gradient(110deg,rgba(8,15,22,.96),rgba(24,39,50,.92));border-bottom:1px solid rgba(221,235,243,.18);box-shadow:0 12px 36px rgba(0,0,0,.32)}
+.brandmark{background:linear-gradient(145deg,#e6edf1,#9eafb9);border:1px solid rgba(255,255,255,.65);color:#10212b;box-shadow:0 5px 20px rgba(193,218,230,.14)}
+.brand small{color:#b7c7d0}
+.sidebar{background:linear-gradient(180deg,rgba(18,29,38,.84),rgba(12,21,29,.78));border-right:1px solid rgba(216,230,238,.13);box-shadow:12px 0 35px rgba(0,0,0,.12)}
+.side-label{color:#8fa3af}.navbtn{color:#c2cdd4;border-color:transparent}
+.navbtn:hover{background:rgba(213,230,239,.09);border-color:rgba(221,236,244,.14);color:#fff}
+.navbtn.active{color:#f5fbff;background:linear-gradient(105deg,rgba(147,189,207,.19),rgba(255,255,255,.045));border:1px solid rgba(183,216,230,.2);box-shadow:inset 3px 0 #a9c9d7,0 8px 24px rgba(0,0,0,.13)}
+.side-card{background:linear-gradient(145deg,rgba(42,58,70,.94),rgba(16,29,39,.96));border:1px solid rgba(214,230,238,.16);box-shadow:0 16px 35px rgba(0,0,0,.22)}.side-card p{color:#b5c3cc}.side-card button{background:linear-gradient(120deg,#e6edf1,#a9c1cc);color:#12232d}
+.main{color:#e7edf1}.eyebrow,.temo-news-kicker{color:#9bc2d2}.headingrow h1,.headingrow h2,.sectionhead h2{color:#edf4f7}.headingrow p,.smallmuted,.sectionhead span{color:#a8b7c0}
+.primary{background:linear-gradient(120deg,#dce7ed,#9eb6c2);color:#11232d;border:1px solid rgba(255,255,255,.52);box-shadow:0 9px 24px rgba(0,0,0,.2)}.primary:hover{background:linear-gradient(120deg,#f0f5f7,#b8ced8);color:#0d1b23}
+.secondary,.search,.select,.field input,.field select,.field textarea,.tradechoice label{color:#e7eef2;background:rgba(21,33,43,.88);border:1px solid rgba(191,213,225,.2)}
+input::placeholder,textarea::placeholder{color:#8296a2}label,.field label{color:#d6e0e6}
+.panel,.stat,.listing,.tradecard,.profile-accordion{color:#e6edf1;background:linear-gradient(145deg,rgba(35,49,60,.82),rgba(18,29,38,.84));border:1px solid rgba(208,226,235,.16);box-shadow:0 15px 42px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.045);backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%)}
+.stat strong,.listing h3,.tradecard h3,.panel h2,.panel h3{color:#f0f5f7}.listing p,.panel p,.tradecard p{color:#b3c1c9}
+.listing:hover,.panel:hover,.tradecard:hover{border-color:rgba(190,220,234,.32);box-shadow:0 20px 48px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06)}
+.chip{color:#d4e0e6;background:rgba(26,40,51,.88);border-color:rgba(203,222,232,.18)}.chip.active{color:#10222b;background:linear-gradient(120deg,#dbe8ee,#9eb9c6);border-color:rgba(255,255,255,.5)}
+.modal{color:#e8eef2;background:linear-gradient(145deg,rgba(31,46,57,.98),rgba(13,24,33,.98));border:1px solid rgba(222,237,245,.2)}.modal h2,.modal h3{color:#f4f8fa}
+.toast{background:linear-gradient(120deg,#253b49,#0f202b);border:1px solid rgba(214,231,239,.22)}
+.notification-panel,.profile-menu{background:rgba(21,33,43,.97);color:#eaf0f3;border:1px solid rgba(210,227,235,.2);box-shadow:0 22px 50px rgba(0,0,0,.4)}.notification-panel button,.profile-menu button{color:#e6edf1}
+.mobile-menu-scrim{background:rgba(0,0,0,.56)}
+.quick-menu-panel{background:linear-gradient(145deg,rgba(34,49,61,.97),rgba(12,23,32,.97));border:1px solid rgba(222,236,244,.2);box-shadow:0 28px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+.quick-menu-heading{color:#e7f0f4}.quick-menu-heading span+span{color:#9db0bb}
+.quick-item{color:#e8f0f4;background:linear-gradient(145deg,rgba(75,94,108,.5),rgba(21,34,45,.85));border:1px solid rgba(216,231,239,.17);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.quick-item span{color:#c6e0eb;background:rgba(185,214,227,.12)}.quick-item.active{background:linear-gradient(145deg,rgba(164,195,209,.28),rgba(46,67,80,.9));border-color:rgba(206,231,241,.42)}
+.quick-menu-trigger{background:linear-gradient(145deg,#dbe7ed,#819ba9);color:#10212b;border:1px solid rgba(255,255,255,.75);box-shadow:0 14px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.85)}
+.mobilebar{background:rgba(12,22,30,.92);border-top:1px solid rgba(216,232,240,.16);box-shadow:0 -12px 32px rgba(0,0,0,.3)}.mobilebar button{color:#9eafb9}.mobilebar button.active{color:#e7f1f6;background:rgba(177,211,226,.12)}
+button:focus-visible,[role="button"]:focus-visible,a:focus-visible{outline:3px solid rgba(174,215,232,.78);outline-offset:3px}
+#page-home{color:#edf4f7}#page-home:before{opacity:.82;filter:saturate(.78) contrast(1.08)}#page-home:after{background:linear-gradient(180deg,rgba(3,9,15,.22),rgba(4,12,18,.72) 40%,rgba(5,13,20,.98) 100%)}
+#page-home .eyebrow{color:#c2e0ed}#page-home .temo-welcome h1{color:#f3f7fa}#page-home .temo-comma,#page-home .temo-leaf{color:#c4e4ef}#page-home .temo-greeting{color:#e6edf1}#page-home .temo-intro{color:#c3d0d8}
+#page-home .temo-welcome-row>.primary{background:linear-gradient(120deg,#e3edf2,#a7c1ce);color:#10232d}#page-home .temo-link{color:#c1deea}
+#page-home .temo-news-heading h2,#page-home .temo-section-title h2{color:#f0f5f7}#page-home .temo-news-heading p,#page-home .temo-news-meta{color:#b4c3cb}
+#page-home .temo-news-card,#page-home .temo-how,#page-home .temo-activity{background:rgba(22,36,46,.78);border:1px solid rgba(207,226,236,.16);box-shadow:0 16px 40px rgba(0,0,0,.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#page-home .temo-news-card h3,#page-home .temo-news-card p{color:#e5edf1}
+#page-home .temo-overview-map-section{padding:22px;border-radius:24px;background:linear-gradient(145deg,rgba(36,51,62,.74),rgba(14,25,34,.86));border:1px solid rgba(216,231,239,.18);box-shadow:0 20px 52px rgba(0,0,0,.24);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#page-home .temo-news-heading{align-items:flex-end}
+#page-home .temo-overview-map{height:clamp(330px,42vw,500px);border:1px solid rgba(227,239,245,.22);box-shadow:0 14px 34px rgba(0,0,0,.25);position:relative;background:#1c2b35}
+.temo-geomarket-map{height:62vh;min-height:350px;border-radius:20px;overflow:hidden;margin-top:14px;position:relative;background:#1c2b35;border:1px solid rgba(216,231,239,.18)}
+.temo-map-fallback{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:#1c2b35;z-index:0}
+.temo-overview-map .leaflet-pane,.temo-geomarket-map .leaflet-pane,.temo-overview-map .leaflet-control-container,.temo-geomarket-map .leaflet-control-container{z-index:1}
+.temo-map-legend{color:#b8c7d0}.temo-map-legend>span:last-child{flex:1;min-width:230px}
+#overviewGeoMap .leaflet-popup-content-wrapper,#overviewGeoMap .leaflet-popup-tip,#geoMap .leaflet-popup-content-wrapper,#geoMap .leaflet-popup-tip{background:#172630;color:#edf4f7;border:1px solid rgba(210,228,238,.2)}
+#overviewGeoMap .leaflet-popup-content a,#geoMap .leaflet-popup-content a{color:#c7e7f4}
+#overviewGeoMap .leaflet-control-zoom a,#geoMap .leaflet-control-zoom a{background:#192a35;color:#eef5f8;border-color:#708895;min-width:42px;min-height:42px;line-height:40px}
+#overviewGeoMap .leaflet-control-attribution,#geoMap .leaflet-control-attribution{background:rgba(10,20,28,.78);color:#bdcbd2}
+#overviewGeoMap .leaflet-control-attribution a,#geoMap .leaflet-control-attribution a{color:#d1e7f0}
+@media(max-width:720px){
+ .topbar{padding:0 13px}.main{padding:16px 12px calc(120px + env(safe-area-inset-bottom))}
+ .brand-copy{font-size:12px}.brand small{font-size:8px;letter-spacing:.12em}
+ #page-home .temo-welcome-row{align-items:flex-start;flex-direction:column;gap:14px}#page-home .temo-welcome-row>.primary{width:100%;min-height:46px}
+ #page-home .temo-overview-map-section{padding:15px;border-radius:19px;margin:20px 0 24px}
+ #page-home .temo-news-heading{align-items:flex-start;flex-direction:column;gap:8px}#page-home .temo-overview-map{height:350px}
+ .temo-geomarket-map{height:56vh;min-height:330px}.panel,.stat,.listing,.tradecard{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+ .quick-menu-trigger{width:60px;height:60px;border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){.page.active{animation:none}}
+
 </style>
 </head>
 <body>
@@ -696,8 +763,8 @@ hr,.divider{border-color:rgba(220,232,240,.16)!important}
   </div>
   <section class="temo-overview-map-section">
     <div class="temo-news-heading"><div><span class="temo-news-kicker">LIVE AGRICULTURAL MAP</span><h2>Explore Botswana on TEMO</h2><p>See publicly shared, approved agricultural listings and services across Botswana. Move the map, zoom in and select a pin for details.</p></div><button class="temo-link" onclick="navigate('geomarket')">Open GeoMarket →</button></div>
-    <div id="overviewGeoMap" class="temo-overview-map" role="region" aria-label="Interactive map of Botswana showing TEMO listings"></div>
-    <div class="temo-map-legend"><span><i class="temo-map-dot product"></i> Agricultural listings</span><span><i class="temo-map-dot service"></i> Services</span><span id="overviewGeoStatus" aria-live="polite">Loading approved public pins…</span></div>
+    <div id="overviewGeoMap" class="temo-overview-map" role="region" aria-label="Interactive map of Botswana showing TEMO listings"><iframe class="temo-map-fallback" title="Botswana map preview" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=20.95%2C-26.95%2C29.45%2C-17.75&amp;layer=mapnik&amp;marker=-22.3285%2C24.6849"></iframe></div>
+    <div class="temo-map-legend"><span><i class="temo-map-dot product"></i> Agricultural listings</span><span><i class="temo-map-dot service"></i> Services</span><span id="overviewGeoStatus" aria-live="polite">Botswana map preview ready · connecting to live listings…</span></div>
   </section>
   <section class="temo-news-section">
     <div class="temo-news-heading"><div><span class="temo-news-kicker">FROM TEMO</span><h2>News & announcements</h2><p>Official updates, agricultural news and important notices for our community.</p></div><button class="temo-link" onclick="navigate('knowledge')">All updates <span>→</span></button></div>
@@ -725,7 +792,7 @@ hr,.divider{border-color:rgba(220,232,240,.16)!important}
 <section class="page" id="page-saved">
   <div class="eyebrow">YOUR SHORTLIST</div><div class="headingrow"><div><h1>Saved listings</h1><p>Assets you want to come back to.</p></div></div><div class="grid" id="savedGrid"></div>
 </section>
-<section class="page" id="page-geomarket"><div class="eyebrow">TEMO LOCATION NETWORK</div><div class="headingrow"><div><h1>GeoMarket</h1><p>Explore published products and approved services on the map.</p></div><button class="secondary" onclick="loadGeoMarket()">↻ Refresh map</button></div><div class="panel"><div class="row" style="flex-wrap:wrap"><div><b>Explore by location</b><div class="smallmuted">Only approved public pins are shown.</div></div><select id="geoFilter" class="select" onchange="loadGeoMarket()"><option value="all">Products + services</option><option value="products">Products only</option><option value="services">Services only</option></select></div></div><div id="geoMap" style="height:62vh;min-height:350px;border-radius:18px;overflow:hidden;margin-top:14px"></div><p id="geoMapStatus" class="smallmuted" aria-live="polite">Loading public map pins…</p><p class="smallmuted">Owners choose whether to show exact locations. Select a pin for details and directions.</p></section>
+<section class="page" id="page-geomarket"><div class="eyebrow">TEMO LOCATION NETWORK</div><div class="headingrow"><div><h1>GeoMarket</h1><p>Explore published products and approved services on the map.</p></div><button class="secondary" onclick="loadGeoMarket()">↻ Refresh map</button></div><div class="panel"><div class="row" style="flex-wrap:wrap"><div><b>Explore by location</b><div class="smallmuted">Only approved public pins are shown.</div></div><select id="geoFilter" class="select" onchange="loadGeoMarket()"><option value="all">Products + services</option><option value="products">Products only</option><option value="services">Services only</option></select></div></div><div id="geoMap" class="temo-geomarket-map"><iframe class="temo-map-fallback" title="Botswana map preview" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=20.95%2C-26.95%2C29.45%2C-17.75&amp;layer=mapnik&amp;marker=-22.3285%2C24.6849"></iframe></div><p id="geoMapStatus" class="smallmuted" aria-live="polite">Botswana map preview ready. Live listing pins appear when public locations are available.</p><p class="smallmuted">Owners choose whether to show exact locations. Select a pin for details and directions.</p></section>
 <section class="page" id="page-create">
   <div class="eyebrow">GROW YOUR REACH</div><div class="headingrow"><div><h1>Create a listing</h1><p>Tell the marketplace what you have available.</p></div></div>
   <div class="panel"><div class="notice" id="listingNotice">Sign in to publish listings to the shared marketplace. New listings begin as <b>Unverified</b>; verification is not automatic.</div>
@@ -1237,12 +1304,18 @@ function navigate(page){toggleQuickMenu(false);if(isAccountReviewRestricted()&&!
 
 async function loadOverviewNews(){
  const root=document.getElementById('overviewNews');if(!root)return;
- if(!supabaseClient){root.innerHTML='<div class="temo-news-empty">Connect to TEMO to view official announcements and agricultural updates.</div>';return;}
- const {data,error}=await supabaseClient.from('temo_agricultural_resources').select('id,title,summary,resource_type,source_name,source_url,published_at,created_at,status').eq('status','published').order('published_at',{ascending:false}).limit(8);
- if(error){root.innerHTML='<div class="temo-news-empty">Community updates are temporarily unavailable. Please try again later.</div>';return;}
- const items=(data||[]).filter(x=>['news','market_update','programme','training','weather','guide'].includes(String(x.resource_type||'').toLowerCase()));
- if(!items.length){root.innerHTML='<div class="temo-news-empty"><strong>No official updates have been published yet.</strong><br>When TEMO administrators publish news or announcements, they will appear here.</div>';return;}
- root.innerHTML=items.map(x=>'<article class="temo-news-card"><div class="temo-news-meta"><span class="temo-news-type">'+esc(String(x.resource_type||'update').replace(/_/g,' '))+'</span><span>'+esc(safeDate(x.published_at||x.created_at))+'</span><span>· '+esc(x.source_name||'TEMO Exchange')+'</span></div><h3>'+esc(x.title||'Community update')+'</h3><p>'+esc(x.summary||'Open the source for more information.')+'</p>'+(x.source_url&&/^https?:\/\//i.test(x.source_url)?'<a class="temo-news-source" href="'+esc(x.source_url)+'" target="_blank" rel="noopener noreferrer">Read full update ↗</a>':'')+'</article>').join('');
+ try{
+  if(!supabaseClient){root.innerHTML='<div class="temo-news-empty">Connect to TEMO to view official announcements and agricultural updates.</div>';return;}
+  root.innerHTML='<div class="temo-news-loading">Checking the latest community updates…</div>';
+  const request=supabaseClient.from('temo_agricultural_resources').select('id,title,summary,resource_type,source_name,source_url,published_at,created_at,status').eq('status','published').order('published_at',{ascending:false}).limit(8);
+  const result=await Promise.race([request,new Promise(resolve=>setTimeout(()=>resolve({timeout:true}),10000))]);
+  if(result.timeout){root.innerHTML='<div class="temo-news-empty">Updates are taking longer than expected. You can continue exploring TEMO and try again later.</div>';return;}
+  const {data,error}=result;
+  if(error){root.innerHTML='<div class="temo-news-empty">Community updates are temporarily unavailable. Please try again later.</div>';return;}
+  const items=(data||[]).filter(x=>['news','market_update','programme','training','weather','guide'].includes(String(x.resource_type||'').toLowerCase()));
+  if(!items.length){root.innerHTML='<div class="temo-news-empty"><strong>No official updates have been published yet.</strong><br>When TEMO administrators publish news or announcements, they will appear here.</div>';return;}
+  root.innerHTML=items.map(x=>'<article class="temo-news-card"><div class="temo-news-meta"><span class="temo-news-type">'+esc(String(x.resource_type||'update').replace(/_/g,' '))+'</span><span>'+esc(safeDate(x.published_at||x.created_at))+'</span><span>· '+esc(x.source_name||'TEMO Exchange')+'</span></div><h3>'+esc(x.title||'Community update')+'</h3><p>'+esc(x.summary||'Open the source for more information.')+'</p>'+(x.source_url&&/^https?:\/\//i.test(x.source_url)?'<a class="temo-news-source" href="'+esc(x.source_url)+'" target="_blank" rel="noopener noreferrer">Read full update ↗</a>':'')+'</article>').join('');
+ }catch(error){console.warn('TEMO Overview updates:',error);root.innerHTML='<div class="temo-news-empty">Community updates could not be loaded. Please refresh and try again.</div>';}
 }
 function updateStats(){const tradeCountEl=document.getElementById('tradeCount');if(tradeCountEl)tradeCountEl.textContent=offers.length;const profileListingsEl=document.getElementById('profileListings');if(profileListingsEl)profileListingsEl.textContent=listings.filter(x=>x.createdByMe).length}
 
@@ -1806,25 +1879,36 @@ const TEMO_BOUNDS=[[-26.95,20.95],[-17.75,29.45]];
 function makeTemoBotswanaMap(elementId,kind){
  const el=document.getElementById(elementId);
  if(!el)return null;
- if(!window.L)throw new Error('The map library could not load. Check your internet connection or allow unpkg.com, then refresh.');
-
- if(temoDisplayMaps[kind]){setTimeout(()=>temoDisplayMaps[kind].map.invalidateSize(),100);return temoDisplayMaps[kind];}
- const map=L.map(el,{scrollWheelZoom:true,zoomControl:true,maxBounds:TEMO_BOUNDS,maxBoundsViscosity:0.85,minZoom:5,maxZoom:17}).setView([-22.3285,24.6849],6);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
- const layer=L.layerGroup().addTo(map);temoDisplayMaps[kind]={map,layer};setTimeout(()=>map.invalidateSize(),120);return temoDisplayMaps[kind];
+ if(!window.L)throw new Error('Interactive map tools did not load. A Botswana map preview is still available below.');
+ if(temoDisplayMaps[kind]){setTimeout(()=>temoDisplayMaps[kind].map.invalidateSize(),120);return temoDisplayMaps[kind];}
+ const map=L.map(el,{scrollWheelZoom:true,zoomControl:true,maxBounds:TEMO_BOUNDS,maxBoundsViscosity:0.85,minZoom:5,maxZoom:17,preferCanvas:true}).setView([-22.3285,24.6849],6);
+ const tiles=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors',crossOrigin:true});
+ tiles.addTo(map);
+ const layer=L.layerGroup().addTo(map);
+ tiles.once('load',()=>el.classList.add('temo-map-live'));
+ tiles.on('tileerror',()=>el.classList.add('temo-map-tile-warning'));
+ temoDisplayMaps[kind]={map,layer,tiles};
+ setTimeout(()=>map.invalidateSize(),180);
+ return temoDisplayMaps[kind];
 }
 async function fetchTemoPublicMapPins(filter){
  try{
   if(!supabaseClient)return {products:[],services:[],error:new Error('The Supabase client did not load. Refresh the page and try again.')};
   const f=filter||'all';
-  const requests=Promise.all([
-   f==='services'?Promise.resolve({data:[],error:null}):supabaseClient.from('listings').select('id,title,description,category,location,price,currency,latitude,longitude').eq('listing_status','published').eq('show_on_map',true).not('latitude','is',null).not('longitude','is',null).limit(500),
-   f==='products'?Promise.resolve({data:[],error:null}):supabaseClient.from('temo_service_offerings').select('id,title,description,service_type,service_area,latitude,longitude').eq('approval_status','approved').eq('available',true).eq('show_on_map',true).not('latitude','is',null).not('longitude','is',null).limit(500)
-  ]);
+  const productRequest=f==='services'?Promise.resolve({data:[],error:null}):supabaseClient.from('listings').select('id,title,description,category,location,price,currency,latitude,longitude').eq('listing_status','published').eq('show_on_map',true).not('latitude','is',null).not('longitude','is',null).limit(500);
+  const serviceRequest=f==='products'?Promise.resolve({data:[],error:null}):supabaseClient.from('temo_service_offerings').select('id,title,description,service_type,service_area,latitude,longitude').eq('approval_status','approved').eq('available',true).eq('show_on_map',true).not('latitude','is',null).not('longitude','is',null).limit(500);
+  const safe=request=>request.then(result=>result).catch(error=>({data:[],error}));
+  const requests=Promise.all([safe(productRequest),safe(serviceRequest)]);
   const result=await Promise.race([requests,new Promise(resolve=>setTimeout(()=>resolve({timeout:true}),12000))]);
-  if(result.timeout)return {products:[],services:[],error:new Error('The map data request timed out. Check your connection and refresh the map.')};
+  if(result.timeout)return {products:[],services:[],error:new Error('The map data request timed out. The base map remains available; refresh to retry.')};
   const [a,b]=result;
-  return {products:a.data||[],services:b.data||[],error:a.error||b.error};
+  const errors=[a.error,b.error].filter(Boolean);
+  return {
+   products:a.data||[],
+   services:b.data||[],
+   error:errors.length===2?new Error('Listings and services could not be loaded. Check the connection and refresh.'):null,
+   warning:errors.length===1?'Some map data could not be loaded: '+errors[0].message:null
+  };
  }catch(error){console.warn('TEMO GeoMarket request failed:',error);return {products:[],services:[],error};}
 }
 function drawTemoMapPins(target,records){
@@ -1836,29 +1920,31 @@ function drawTemoMapPins(target,records){
 async function loadOverviewMap(){
  const status=document.getElementById('overviewGeoStatus');if(!status)return;
  try{
-  status.textContent='Loading the Botswana map…';
+  status.textContent='Opening the Botswana map…';
   const target=makeTemoBotswanaMap('overviewGeoMap','overview');
   if(!target)throw new Error('The Overview map container is missing.');
-  status.textContent='Loading approved public pins across Botswana…';
+  status.textContent='Map open · checking public listing locations…';
   const records=await fetchTemoPublicMapPins('all');
-  if(records.error){status.textContent='Map opened, but listings could not be loaded. '+(records.error.message||'Please refresh and try again.');console.warn(records.error);return;}
+  if(records.error){status.textContent='Map ready · live listings are temporarily unavailable. '+records.error.message;console.warn(records.error);return;}
   const count=drawTemoMapPins(target,records);
-  status.textContent=count?count+' approved public pin'+(count===1?'':'s')+' shown. Tap a pin for details.':'Map ready. No public pins yet; approved listings and services appear when owners choose to share a location.';
- }catch(error){status.textContent='Map unavailable: '+(error.message||'Please refresh and try again.');console.error('TEMO Overview map:',error);}
+  status.textContent=count?count+' public location'+(count===1?'':'s')+' shown · select a pin for details.':'Map ready · no public pins yet. Published listings will appear when owners opt in to location sharing.';
+  if(records.warning)status.textContent+=' '+records.warning;
+ }catch(error){status.textContent='Map preview available · '+(error.message||'interactive map could not start.');console.error('TEMO Overview map:',error);}
 }
 async function loadGeoMarket(){
  const status=document.getElementById('geoMapStatus');if(!status)return;
  try{
-  status.textContent='Loading the Botswana map…';
+  status.textContent='Opening the Botswana map…';
   const target=makeTemoBotswanaMap('geoMap','geomarket');
   if(!target)throw new Error('The GeoMarket map container is missing.');
-  status.textContent='Loading approved public pins across Botswana…';
+  status.textContent='Map open · checking public listing locations…';
   const filter=document.getElementById('geoFilter')?.value||'all';
   const records=await fetchTemoPublicMapPins(filter);
-  if(records.error){status.textContent='Map opened, but listings could not be loaded. '+(records.error.message||'Please refresh and try again.');console.warn(records.error);return;}
+  if(records.error){status.textContent='Map ready · live listings are temporarily unavailable. '+records.error.message;console.warn(records.error);return;}
   const count=drawTemoMapPins(target,records);
-  status.textContent=count?count+' public pins shown. Select a pin for details and directions.':'Map ready. No public pins yet; owners can add pins when creating listings or services.';
- }catch(error){status.textContent='Map unavailable: '+(error.message||'Please refresh and try again.');console.error('TEMO GeoMarket map:',error);}
+  status.textContent=count?count+' public locations shown · select a pin for details and directions.':'Map ready · no public pins yet. Owners can add them when creating listings or services.';
+  if(records.warning)status.textContent+=' '+records.warning;
+ }catch(error){status.textContent='Map preview available · '+(error.message||'interactive map could not start.');console.error('TEMO GeoMarket map:',error);}
 }
 
 /* Start the Overview map on the first page visit, not only after clicking Home. */
