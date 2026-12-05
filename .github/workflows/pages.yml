@@ -31,6 +31,7 @@ jobs:
         run: |
           mkdir public
           cp index.html public/index.html
+          cp -R assets public/assets
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
