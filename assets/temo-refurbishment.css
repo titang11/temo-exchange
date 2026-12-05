@@ -47,7 +47,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .topbar { min-height: 62px; }
   .brand-copy { max-width: 48vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .top-actions { flex: 0 0 auto; }
-  .main { padding-left: 13px; padding-right: 13px; }
+  .main { padding-left: 13px; padding-right: 13px; padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
   .headingrow { align-items: flex-start; flex-wrap: wrap; }
   .headingrow > * { min-width: 0; }
   #page-market .filters { display: flex; flex-direction: column; }
