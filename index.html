@@ -882,6 +882,242 @@ button:focus-visible,[role="button"]:focus-visible,a:focus-visible{outline:3px s
  .panel,.stat,.listing,.tradecard{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 }
 
+
+/* TEMO UI refurbishment — readability, hierarchy and touch usability.
+   Presentation-only overrides: no application logic, Supabase calls or permissions changed. */
+:root{
+  --temo-forest:#214B35;
+  --temo-leaf:#4F8A45;
+  --temo-sage:#A8B99A;
+  --temo-harvest:#E0B33D;
+  --temo-soil:#8B5E3C;
+  --temo-ivory:#F5F3E7;
+  --green:var(--temo-forest);
+  --green2:var(--temo-leaf);
+  --gold:var(--temo-harvest);
+  --cream:var(--temo-ivory);
+  --ink:#203328;
+  --muted:#526457;
+  --line:rgba(33,75,53,.16);
+  --paper:rgba(255,255,255,.94);
+  --shadow:0 12px 32px rgba(30,59,40,.09);
+}
+html{scroll-behavior:smooth}
+body{
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(168,185,154,.24),transparent 38%),
+    linear-gradient(145deg,#f8f7ef 0%,#edf2e8 58%,#f5f3e7 100%);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.topbar{
+  background:rgba(25,61,42,.97);
+  border-bottom:1px solid rgba(255,255,255,.2);
+  box-shadow:0 8px 26px rgba(25,61,42,.16);
+}
+.brand-copy{color:#fff}
+.brand-copy small{color:#e0eadf}
+.sidebar{
+  background:rgba(250,250,244,.88);
+  border-right:1px solid rgba(33,75,53,.12);
+}
+.side-label,.eyebrow{
+  color:#42664a;
+  font-size:12px;
+  letter-spacing:.12em;
+}
+.navbtn{
+  color:#3f5144;
+  min-height:44px;
+  font-size:14px;
+  line-height:1.35;
+}
+.navbtn.active,.navbtn:hover{
+  color:#214B35;
+  background:rgba(168,185,154,.28);
+  border-color:rgba(79,138,69,.2);
+}
+.main{padding-top:clamp(22px,3vw,38px)}
+.headingrow h1{color:#214B35;line-height:1.18}
+.headingrow p,.smallmuted{color:#526457;font-size:14px;line-height:1.6}
+.sectionhead{margin-top:30px;margin-bottom:16px}
+.sectionhead h2{color:#214B35;font-size:clamp(19px,2vw,23px);line-height:1.25}
+.sectionhead span{color:#526457;font-size:13px}
+.hero,.side-card{
+  background:linear-gradient(125deg,#214B35 0%,#356D43 100%);
+  border:1px solid rgba(255,255,255,.32);
+}
+.hero h2{line-height:1.15}
+.hero p{font-size:15px;line-height:1.7;color:#f0f5ed}
+.hero .primary{
+  background:var(--temo-harvest);
+  color:#243d2b;
+}
+.stat,.panel,.listing,.tradecard,.profile-display-card{
+  background:rgba(255,255,255,.94);
+  border:1px solid rgba(33,75,53,.12);
+  box-shadow:0 8px 26px rgba(30,59,40,.055);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.stat .label{font-size:12px;color:#526457}
+.stat strong{color:#214B35}
+.panel{padding:clamp(17px,2.2vw,25px)}
+.panel p,.tradecard p,.notice,.empty{font-size:14px;line-height:1.65}
+.listingbody{padding:16px}
+.cat{font-size:11px;color:#526457}
+.listing h3{font-size:16px;line-height:1.35;color:#214B35}
+.location,.price small{font-size:13px;color:#526457}
+.price strong{font-size:20px;color:#214B35}
+.listingfoot{font-size:12px;color:#526457}
+.tradebadge{background:#e8f0e4;color:#285b35;font-size:11px}
+.badge{background:#fff;color:#34583b;font-size:11px}
+.primary,.secondary,.textbtn,.chip,.select,.search{
+  font-size:14px;
+  line-height:1.35;
+}
+.primary,.secondary{min-height:44px;padding:11px 16px}
+.primary{
+  background:#214B35;
+  color:#fff;
+  box-shadow:0 6px 16px rgba(33,75,53,.16);
+}
+.primary:hover{background:#356D43}
+.secondary{
+  background:#fff;
+  color:#214B35;
+  border:1px solid rgba(33,75,53,.24);
+}
+.textbtn{color:#285b35}
+.chip{min-height:40px;padding:9px 14px;color:#3f5144;background:#fff}
+.chip.active{background:#214B35;color:#fff;border-color:#214B35}
+.field{gap:8px}
+.field label{font-size:14px;line-height:1.4;color:#344b39}
+.field input,.field select,.field textarea,.search,.select{
+  min-height:46px;
+  padding:12px 14px;
+  color:#203328;
+  background:#fff;
+  border:1px solid rgba(33,75,53,.24);
+  border-radius:12px;
+  font-size:16px;
+  line-height:1.4;
+}
+.field textarea{min-height:112px}
+.field input::placeholder,.field textarea::placeholder,.search::placeholder{color:#6b786d;opacity:1}
+.notice{
+  color:#51421f;
+  background:#fff7df;
+  border:1px solid #e7d69f;
+}
+.empty{
+  color:#526457;
+  background:#fff;
+  border:1px dashed rgba(33,75,53,.28);
+}
+.empty strong{color:#214B35}
+.status{font-size:11px;padding:6px 10px}
+.table{font-size:14px}
+.table th{font-size:12px;color:#526457}
+.table th,.table td{padding:14px 12px}
+.modal{
+  background:rgba(255,255,255,.98);
+  color:#203328;
+  border:1px solid rgba(33,75,53,.16);
+}
+.modal p{font-size:14px;color:#526457;line-height:1.65}
+.toast{font-size:14px;background:#214B35}
+.quick-menu-panel{
+  background:rgba(250,251,245,.98);
+  border:1px solid rgba(33,75,53,.18);
+}
+.quick-menu-heading{color:#214B35;font-size:12px}
+.quick-menu-heading span+span{color:#526457}
+.quick-item{
+  min-height:82px;
+  background:#fff;
+  color:#214B35;
+  border:1px solid rgba(33,75,53,.14);
+}
+.quick-item b{font-size:12px;line-height:1.25}
+.quick-item span{color:#356D43;background:#edf3e9}
+.quick-menu-trigger{
+  background:linear-gradient(145deg,#e0b33d,#f0d47c)!important;
+  color:#214B35!important;
+  border:1px solid rgba(33,75,53,.16);
+}
+.profile-menu,.notification-panel{
+  background:rgba(255,255,255,.99);
+  border:1px solid rgba(33,75,53,.16);
+}
+.profile-menu button{color:#214B35;min-height:44px;font-size:14px}
+.notification-panel-head{color:#214B35}
+.top-notification-copy{font-size:14px;color:#203328}
+.top-notification-copy small{font-size:12px;color:#526457}
+.mobilebar{
+  background:rgba(250,250,244,.97);
+  border-top:1px solid rgba(33,75,53,.16);
+  box-shadow:0 -8px 24px rgba(30,59,40,.09);
+}
+.mobilebar button{color:#526457;min-height:48px}
+.mobilebar button.active{color:#214B35;background:rgba(168,185,154,.25)}
+#page-home .temo-how,#page-home .temo-activity{
+  background:rgba(24,67,43,.94);
+  border:1px solid rgba(224,179,61,.45);
+  color:#fff;
+}
+#page-home .temo-how p,#page-home .temo-activity p{color:#edf4e9}
+#page-home .temo-section-title p{color:#e1eadb}
+#page-home .eyebrow{color:#f3d477}
+#page-home .temo-intro{color:#f1f5ed}
+#page-home .temo-greeting{color:#fff}
+#page-home .temo-section-title h2{color:#fff}
+#overviewGeoStatus,#geoMapStatus{font-size:14px;line-height:1.6;color:#344b39}
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid #8b6a16!important;
+  outline-offset:3px!important;
+  box-shadow:none;
+}
+button:disabled{cursor:not-allowed;opacity:.58}
+@media(max-width:720px){
+  body{font-size:16px}
+  .main{padding:18px 14px calc(120px + env(safe-area-inset-bottom))}
+  .headingrow h1{font-size:clamp(25px,7vw,31px)}
+  .headingrow p{font-size:14px}
+  .sectionhead{margin-top:26px}
+  .panel{padding:17px}
+  .field label{font-size:14px}
+  .field input,.field select,.field textarea,.search,.select{font-size:16px;min-height:48px}
+  .primary,.secondary{min-height:46px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .listingbody{padding:12px}
+  .listing h3{font-size:15px}
+  .location{font-size:12px}
+  .price{align-items:flex-start;flex-direction:column;gap:5px}
+  .price strong{font-size:18px}
+  .listingfoot{font-size:11px}
+  .mobilebar button{font-size:10px}
+  .quick-menu-panel{max-height:min(72vh,620px)}
+  .quick-item{min-height:78px}
+}
+@media(max-width:390px){
+  .grid{grid-template-columns:1fr}
+  .listingvisual{height:150px}
+  .price{flex-direction:row;align-items:center}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media(prefers-contrast:more){
+  :root{--muted:#3f5144;--line:rgba(33,75,53,.32);--paper:#fff}
+  .stat,.panel,.listing,.tradecard{background:#fff;border-color:#526457}
+}
+
 </style>
 </head>
 <body>
