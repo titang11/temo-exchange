@@ -1,0 +1,85 @@
+
+/* TEMO Exchange refurbishment — Stage 1: Android-first interface refinement.
+   Presentation only: this file does not alter authentication, database calls or permissions. */
+:root { --temo-glass: rgba(255,255,255,.78); --temo-glass-border: rgba(255,255,255,.82); --temo-focus: #168d75; --temo-card-radius: 20px; }
+html { scroll-behavior: smooth; }
+body { overflow-x: clip; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button, [role="button"], a { touch-action: manipulation; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--temo-focus); outline-offset: 3px; }
+.topbar { isolation: isolate; }
+.main { min-width: 0; }
+.page.active { animation: temoRefurbishEnter .24s ease both; }
+@keyframes temoRefurbishEnter { from { opacity: .72; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.panel, .stat, .listing, .tradecard { border-radius: var(--temo-card-radius); }
+.listing { contain: layout paint; }
+.listingvisual { background-color: #e8f0eb; }
+.listing h3 { overflow-wrap: anywhere; }
+.empty { border-radius: 18px; }
+.field input, .field select, .field textarea, .search, .select { min-height: 46px; border-radius: 12px; }
+.field textarea { min-height: 112px; }
+.primary, .secondary, .chip, .navbtn, .quick-item, .mobilebar button { min-height: 42px; }
+.primary:active, .secondary:active, .chip:active, .quick-item:active { transform: scale(.985); }
+#page-market .filters { display: grid; grid-template-columns: minmax(220px, 1fr) repeat(2, minmax(145px, .36fr)); gap: 10px; }
+#page-market .filters > * { min-width: 0; width: 100%; }
+#page-market .chips { scrollbar-width: thin; }
+#page-market .grid { align-items: stretch; }
+#page-market .listing { height: 100%; }
+#page-home .temo-discovery-card, #page-home .temo-editorial-primary, #page-home .temo-editorial-secondary { transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; }
+#page-home .temo-discovery-card:hover, #page-home .temo-editorial-primary:hover, #page-home .temo-editorial-secondary:hover { transform: translateY(-2px); }
+.temo-map-fallback { transition: opacity .2s ease; }
+.temo-map-fallback-only .temo-map-fallback { pointer-events: auto; z-index: 2; }
+.temo-map-live .temo-map-fallback { opacity: 0; visibility: hidden; }
+.temo-map-fallback-only { background: #dce8e5; }
+.temo-map-fallback-only .leaflet-pane, .temo-map-fallback-only .leaflet-control-container { display: none !important; }
+.temo-overview-map, .temo-geomarket-map { isolation: isolate; min-width: 0; }
+.temo-map-status-error { color: #a54a3e !important; }
+.temo-map-status-ok { color: #318264 !important; }
+.leaflet-container { z-index: 1; }
+.leaflet-control-zoom a { min-width: 44px !important; min-height: 44px !important; line-height: 42px !important; }
+.leaflet-control-attribution { font-size: 10px !important; }
+@media (max-width: 900px) {
+  #page-market .filters { grid-template-columns: minmax(0, 1fr) minmax(135px, .45fr); }
+  #page-market .filters .search { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  html { scroll-behavior: auto; }
+  .topbar { min-height: 62px; }
+  .brand-copy { max-width: 48vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .top-actions { flex: 0 0 auto; }
+  .main { padding-left: 13px; padding-right: 13px; }
+  .headingrow { align-items: flex-start; flex-wrap: wrap; }
+  .headingrow > * { min-width: 0; }
+  #page-market .filters { display: flex; flex-direction: column; }
+  #page-market .filters > * { width: 100%; min-height: 46px; }
+  #page-market .chips { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; padding: 2px 1px 9px; margin-right: -2px; }
+  #page-market .chips .chip { flex: 0 0 auto; white-space: nowrap; }
+  #page-market .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+  #page-market .listing { border-radius: 16px; }
+  #page-market .listingvisual { min-height: 112px; }
+  #page-market .listingbody { padding: 12px; }
+  #page-market .listingfoot { gap: 6px; }
+  .formgrid { gap: 15px; }
+  .field label { font-size: 12px; }
+  .temo-geomarket-map { height: min(58vh, 520px); min-height: 360px; }
+  #page-home .temo-overview-map { height: 360px; }
+  .temo-map-legend { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+  .temo-map-legend > span:last-child { flex: 1 1 100%; min-width: 0; line-height: 1.5; }
+  .quick-menu-trigger { min-width: 60px; min-height: 60px; }
+  .quick-menu-panel { max-height: min(72dvh, 620px); }
+  .quick-item { min-height: 76px; }
+  .mobilebar button { min-height: 48px; }
+  .modalback { align-items: flex-end; padding: 8px; }
+  .modal { width: 100%; max-height: 88dvh; border-radius: 22px 22px 14px 14px; padding: 20px; }
+  .toast { width: max-content; max-width: calc(100vw - 28px); text-align: center; }
+}
+@media (max-width: 390px) {
+  #page-market .grid { grid-template-columns: 1fr; }
+  #page-market .listingvisual { min-height: 145px; }
+  .brand-copy { max-width: 42vw; }
+  .quick-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
