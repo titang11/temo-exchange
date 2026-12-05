@@ -748,6 +748,140 @@ button:focus-visible,[role="button"]:focus-visible,a:focus-visible{outline:3px s
  .temo-map-legend>span:last-child{min-width:100%}
 }
 
+
+/* TEMO agricultural spectrum — forest, sage, soil, harvest and warm ivory */
+:root{
+ --green:#214b35;--green2:#39734b;--gold:#d9a928;--cream:#f2f3e8;
+ --paper:rgba(250,250,239,.82);--ink:#24372a;--muted:#68786a;
+ --line:rgba(74,111,70,.22);--shadow:0 18px 48px rgba(39,66,39,.12);
+ --temo-forest:#173f2b;--temo-leaf:#4f8a45;--temo-sage:#a8b99a;
+ --temo-harvest:#e0b33d;--temo-soil:#8b5e3c;--temo-ivory:#f5f3e7;
+}
+body{
+ color:#24372a;
+ background:
+  radial-gradient(ellipse at 12% 5%,rgba(201,220,185,.68),transparent 34%),
+  radial-gradient(ellipse at 90% 20%,rgba(237,219,158,.36),transparent 30%),
+  linear-gradient(135deg,#f5f4e9,#e8eee1 58%,#f1eadb);
+}
+.topbar{
+ background:linear-gradient(112deg,rgba(23,63,43,.97),rgba(47,103,58,.94) 68%,rgba(111,119,54,.91));
+ border-bottom:1px solid rgba(255,255,255,.24);
+ box-shadow:0 10px 34px rgba(28,62,37,.2);
+}
+.brandmark,.brand-home-ico{background:linear-gradient(145deg,#e8c65b,#f3e6a8);color:#24472d}
+.brand small{color:#d5e4ce}
+.avatar{background:#dce8d2;color:#244b32}
+.sidebar{background:rgba(239,244,229,.72);border-right-color:rgba(67,105,58,.18)}
+.side-label{color:#7d8b76}
+.navbtn{color:#526b55}
+.navbtn:hover{background:rgba(255,255,255,.76);color:#214b35}
+.navbtn.active{background:linear-gradient(110deg,rgba(79,138,69,.16),rgba(255,255,255,.82));color:#214b35;border-color:rgba(79,138,69,.22);box-shadow:inset 3px 0 #5d9147}
+.side-card{background:linear-gradient(145deg,#214b35,#39734b);border:1px solid rgba(255,255,255,.18)}
+.side-card p{color:#d8e6d5}
+.side-card button{background:#e0b33d;color:#28452b}
+.main{color:#263a2b}
+.eyebrow,.temo-news-kicker{color:#547d43}
+.headingrow h1,.headingrow h2,.sectionhead h2{color:#214b35}
+.headingrow p,.smallmuted,.sectionhead span{color:#68786a}
+.hero{
+ background:linear-gradient(120deg,rgba(24,68,43,.97),rgba(55,113,61,.94) 65%,rgba(125,125,54,.9));
+ border:1px solid rgba(255,255,255,.48);
+ box-shadow:0 24px 55px rgba(35,75,42,.2);
+}
+.hero h2{color:#fff9e8}.hero p{color:#e1ead7}
+.hero .primary{background:linear-gradient(120deg,#f0d36f,#d9a928);color:#29462d}
+.stat,.panel,.listing,.tradecard,.profile-accordion{
+ color:#2b3e2e;
+ background:linear-gradient(145deg,rgba(255,255,247,.88),rgba(232,239,222,.78));
+ border:1px solid rgba(255,255,255,.88);
+ box-shadow:0 12px 34px rgba(45,78,43,.09),inset 0 1px 0 rgba(255,255,255,.76);
+ backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%);
+}
+.stat strong,.listing h3,.tradecard h3,.panel h2,.panel h3{color:#254c32}
+.stat .label,.listing p,.panel p,.tradecard p,.location{color:#68786a}
+.stat small,.cat{color:#71836d}
+.listing:hover,.panel:hover,.tradecard:hover,.stat:hover{
+ border-color:rgba(91,137,67,.36);box-shadow:0 20px 46px rgba(45,78,43,.15),inset 0 1px 0 rgba(255,255,255,.82)
+}
+.primary{background:linear-gradient(120deg,#285d3b,#4b854b);color:#fffdf0;box-shadow:0 8px 22px rgba(39,91,51,.2)}
+.primary:hover{background:linear-gradient(120deg,#39734b,#5c9550)}
+.secondary,.search,.select,.field input,.field select,.field textarea,.tradechoice label{
+ color:#2c4230;background:rgba(255,255,248,.88);border:1px solid rgba(82,123,69,.24)
+}
+.search:focus,input:focus,select:focus,textarea:focus{border-color:#6c9a52;box-shadow:0 0 0 3px rgba(86,139,67,.15)}
+input::placeholder,textarea::placeholder{color:#8b9986}
+label,.field label{color:#506b50}
+.chip{color:#5c7258;background:rgba(255,255,247,.84);border-color:rgba(86,125,73,.2)}
+.chip.active{color:#fff;background:#39734b;border-color:#39734b}
+.tradechoice input{accent-color:#4f8a45}
+.notice{background:rgba(229,190,91,.19);border:1px solid rgba(192,147,43,.28);color:#71551c}
+.empty{background:rgba(250,251,242,.72);border:1px dashed rgba(100,133,82,.38);color:#71806c}
+.empty strong{color:#315b38}
+.table th,.table td{color:#344b36;border-bottom-color:rgba(86,125,73,.16)}
+.table th{color:#72816d}
+.status{background:rgba(224,179,61,.2);color:#755a19;border:1px solid rgba(192,151,51,.2)}
+.status.verified{background:rgba(79,138,69,.14);color:#2d6b3c;border-color:rgba(79,138,69,.2)}
+.status.pending{background:rgba(186,154,76,.15);color:#7d6428;border-color:rgba(186,154,76,.2)}
+.status.rejected{background:rgba(177,91,67,.13);color:#914a37;border-color:rgba(177,91,67,.2)}
+.tradebadge{background:rgba(92,142,70,.13);color:#38633c;border:1px solid rgba(92,142,70,.15)}
+.badge{background:rgba(250,248,224,.94);color:#65531e;border:1px solid rgba(255,255,255,.8)}
+.bookmark{background:rgba(255,255,247,.94);color:#315b38;border:1px solid rgba(79,117,65,.18)}
+.sellericon{background:#e1ead9;color:#315b38}
+.textbtn{color:#39734b}
+.modal{color:#2b3e2e;background:linear-gradient(145deg,rgba(255,255,247,.98),rgba(232,239,222,.98));border:1px solid rgba(255,255,255,.92)}
+.modal h2,.modal h3{color:#254c32}.modal p{color:#68786a}
+.close{background:#e5ecdc;color:#315b38}
+.toast{background:linear-gradient(120deg,#214b35,#39734b);border:1px solid rgba(255,255,255,.25);color:#fffdf0}
+.notification-panel,.profile-menu{background:rgba(248,250,239,.97);color:#2b3e2e;border:1px solid rgba(255,255,255,.92);box-shadow:0 22px 50px rgba(37,70,38,.22)}
+.notification-panel button,.profile-menu button{color:#315b38}
+.quick-menu-panel{background:linear-gradient(145deg,rgba(248,250,239,.97),rgba(222,235,211,.97));border:1px solid rgba(255,255,255,.94);box-shadow:0 28px 70px rgba(35,71,38,.25),inset 0 1px 0 rgba(255,255,255,.9)}
+.quick-menu-heading{color:#254c32}.quick-menu-heading span+span{color:#71836d}
+.quick-item{color:#315b38;background:linear-gradient(145deg,rgba(255,255,248,.96),rgba(224,237,215,.9));border:1px solid rgba(255,255,255,.95);box-shadow:0 8px 20px rgba(43,83,43,.08)}
+.quick-item span{color:#4f8545;background:rgba(79,138,69,.12)}
+.quick-item.active{background:linear-gradient(145deg,#e4efd8,#fffef2);border-color:#a8c495}
+.quick-menu-trigger{background:linear-gradient(145deg,#e9c85f,#c99520);color:#27462d;border:1px solid rgba(255,255,255,.82);box-shadow:0 14px 34px rgba(43,73,34,.3),inset 0 1px 0 rgba(255,255,255,.8)}
+.mobilebar{background:rgba(247,249,239,.94);border-top:1px solid rgba(84,124,68,.2);box-shadow:0 -12px 32px rgba(42,76,39,.1)}
+.mobilebar button{color:#7b8a75}.mobilebar button.active{color:#2f693d;background:rgba(83,139,68,.1)}
+#page-home{color:#f8f6e8}
+#page-home:before{opacity:.7;filter:saturate(1.06) sepia(.12) contrast(1.03)}
+#page-home:after{background:linear-gradient(180deg,rgba(20,49,28,.18),rgba(23,54,30,.62) 42%,rgba(21,49,28,.92) 100%)}
+#page-home .eyebrow{color:#e6d58d}
+#page-home .temo-welcome h1{color:#fffbea}
+#page-home .temo-comma,#page-home .temo-leaf{color:#e6c45d}
+#page-home .temo-greeting{color:#f1f0df}
+#page-home .temo-intro{color:#e0e7d6}
+#page-home .temo-welcome-row>.primary{background:linear-gradient(120deg,#f0d36f,#d9a928);color:#29462d}
+#page-home .temo-link{color:#e7d58e}
+#page-home .temo-news-heading h2,#page-home .temo-section-title h2{color:#fffbea}
+#page-home .temo-news-heading p,#page-home .temo-news-meta{color:#e0e7d6}
+#page-home .temo-news-card,#page-home .temo-how,#page-home .temo-activity{
+ background:rgba(246,248,235,.88);border:1px solid rgba(255,255,255,.72);
+ box-shadow:0 16px 40px rgba(17,48,27,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
+}
+#page-home .temo-news-card h3{color:#2a5133}
+#page-home .temo-news-card p{color:#68786a}
+#page-home .temo-overview-map-section{
+ padding:22px;border-radius:24px;background:linear-gradient(145deg,rgba(244,247,232,.91),rgba(224,235,214,.88));
+ border:1px solid rgba(255,255,255,.82);box-shadow:0 20px 52px rgba(28,65,34,.16);
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
+}
+#page-home .temo-overview-map{border:1px solid rgba(255,255,255,.7);box-shadow:0 14px 34px rgba(25,57,29,.2);background:#dfe8d5}
+.temo-geomarket-map{background:#dfe8d5;border:1px solid rgba(96,133,74,.22)}
+.temo-map-legend{color:#4e674d}
+#overviewGeoMap .leaflet-popup-content-wrapper,#overviewGeoMap .leaflet-popup-tip,#geoMap .leaflet-popup-content-wrapper,#geoMap .leaflet-popup-tip{background:#f8f7eb;color:#2b432e;border:1px solid rgba(75,115,62,.22)}
+#overviewGeoMap .leaflet-popup-content a,#geoMap .leaflet-popup-content a{color:#39734b}
+#overviewGeoMap .leaflet-control-zoom a,#geoMap .leaflet-control-zoom a{background:#f8f7eb;color:#315b38;border-color:#a9b99a}
+#overviewGeoMap .leaflet-control-attribution,#geoMap .leaflet-control-attribution{background:rgba(248,247,235,.88);color:#536b50}
+#overviewGeoMap .leaflet-control-attribution a,#geoMap .leaflet-control-attribution a{color:#39734b}
+button:focus-visible,[role="button"]:focus-visible,a:focus-visible{outline:3px solid rgba(217,169,40,.82);outline-offset:3px}
+@media(max-width:720px){
+ .sidebar{background:rgba(239,244,229,.72)}
+ .quick-menu-panel{background:linear-gradient(145deg,rgba(248,250,239,.98),rgba(222,235,211,.98))}
+ #page-home .temo-overview-map-section{padding:15px;border-radius:19px}
+ .panel,.stat,.listing,.tradecard{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+}
+
 </style>
 </head>
 <body>
