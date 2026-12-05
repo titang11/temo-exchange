@@ -2550,16 +2550,16 @@ async function respondPayment(id,decision){const {error}=await supabaseClient.rp
 
 function showToast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
 
-renderFeatured();renderMarket();renderSaved();renderTrades();renderMatches();renderAdmin();updateStats();updateAuthUI();initSupabase();setTimeout(()=>{loadOverviewNews();loadOverviewMap();},500);
-
 const temoPinMaps={};let temoGeoMap=null,temoGeoLayer=null;
+const temoDisplayMaps={};
+const TEMO_BOUNDS=[[-26.95,20.95],[-17.75,29.45]];
+
+renderFeatured();renderMarket();renderSaved();renderTrades();renderMatches();renderAdmin();updateStats();updateAuthUI();initSupabase();setTimeout(()=>{loadOverviewNews();loadOverviewMap();},500);
 function initPinPicker(kind){if(!window.L)return;const listing=kind==='listing',id=listing?'listingPinMap':'servicePinMap',el=document.getElementById(id);if(!el)return;if(temoPinMaps[kind]){setTimeout(()=>temoPinMaps[kind].map.invalidateSize(),80);return;}const latEl=document.getElementById(listing?'fLatitude':'offeringLatitude'),lonEl=document.getElementById(listing?'fLongitude':'offeringLongitude');const lat=latEl.value?Number(latEl.value):-22.3285,lon=lonEl.value?Number(lonEl.value):24.6849;const map=L.map(el,{scrollWheelZoom:false}).setView([lat,lon],latEl.value?13:5);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);let marker=null;const setPin=(a,b)=>{latEl.value=a.toFixed(6);lonEl.value=b.toFixed(6);if(marker)marker.setLatLng([a,b]);else{marker=L.marker([a,b],{draggable:true}).addTo(map);marker.on('dragend',()=>{const p=marker.getLatLng();latEl.value=p.lat.toFixed(6);lonEl.value=p.lng.toFixed(6);pinStatus(kind,p.lat,p.lng);});}pinStatus(kind,a,b);};if(latEl.value&&lonEl.value)setPin(lat,lon);map.on('click',e=>setPin(e.latlng.lat,e.latlng.lng));temoPinMaps[kind]={map,setPin,getMarker:()=>marker};setTimeout(()=>map.invalidateSize(),120);}
 function pinStatus(kind,lat,lon){const e=document.getElementById(kind==='listing'?'listingPinStatus':'servicePinStatus');if(e)e.textContent='Pin: '+lat.toFixed(5)+', '+lon.toFixed(5)+' · drag to adjust';}
 function useDeviceLocation(kind){if(!navigator.geolocation){showToast('Location is unavailable. Tap the map to pin manually.');return;}showToast('Requesting location permission…');navigator.geolocation.getCurrentPosition(p=>{initPinPicker(kind);const m=temoPinMaps[kind];m.map.setView([p.coords.latitude,p.coords.longitude],15);m.setPin(p.coords.latitude,p.coords.longitude);},e=>showToast(e.code===1?'Location permission was not granted. You can pin manually.':'Could not get GPS location. Tap the map to pin manually.'),{enableHighAccuracy:true,timeout:12000,maximumAge:60000});}
 function clearMapPin(kind){const listing=kind==='listing',m=temoPinMaps[kind],lat=document.getElementById(listing?'fLatitude':'offeringLatitude'),lon=document.getElementById(listing?'fLongitude':'offeringLongitude');lat.value='';lon.value='';if(m&&m.getMarker())m.getMarker().remove();const e=document.getElementById(listing?'listingPinStatus':'servicePinStatus');if(e)e.textContent='Pin cleared. Tap map to place one.';}
 
-const temoDisplayMaps={};
-const TEMO_BOUNDS=[[-26.95,20.95],[-17.75,29.45]];
 function makeTemoBotswanaMap(elementId,kind){
  const el=document.getElementById(elementId);
  if(!el)return null;
