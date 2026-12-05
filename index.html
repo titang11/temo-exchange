@@ -1362,6 +1362,28 @@ body{
  .navbtn,.listing,.stat,.panel,.primary{transition:none!important}
 }
 
+
+/* TEMO readability pass: strong contrast, calmer type, clear glass surfaces */
+:root{--ink:#172b29!important;--muted:#526b66!important;--line:rgba(46,92,82,.20)!important;--paper:rgba(255,255,255,.94)!important;--cream:#f4f8f6!important;--green:#123f38!important;--green2:#087b67!important}
+html{font-size:16px;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+body{color:#172b29!important;line-height:1.55;background-color:#f2f7f5}
+p,.smallmuted,.location,.field label,.cat,.stat .label,.stat small,.sectionhead span,.headingrow p,.listingfoot,.table th,.tradecard p,.field small,.helper,.description{color:#526b66!important}
+h1,h2,h3,h4,h5,h6,strong,b,.headingrow h1,.sectionhead h2,.listing h3,.price strong,.tradecard h3,.modal h2,.stat strong{color:#153e38}
+.main{color:#172b29}
+.stat,.panel,.listing,.tradecard,.modal,.profile-card,.profile-panel,.profile-section,[class*="profile-card"],[class*="profile-panel"],[class*="profile-section"]{background:rgba(255,255,255,.96)!important;color:#172b29!important;border:1px solid rgba(49,101,89,.18)!important;box-shadow:0 12px 32px rgba(19,61,53,.07)}
+.panel p,.listing p,.tradecard p,.modal p,.profile-card p,.profile-panel p,.profile-section p,[class*="profile"] p,[class*="profile"] label,[class*="profile"] small{color:#526b66!important}
+.profile-card h1,.profile-card h2,.profile-card h3,.profile-panel h1,.profile-panel h2,.profile-panel h3,[class*="profile"] h1,[class*="profile"] h2,[class*="profile"] h3{color:#153e38!important}
+input,select,textarea,.search,.select,.field input,.field select,.field textarea{color:#172b29!important;background:#fff!important;border:1px solid #b8cbc5!important}
+input::placeholder,textarea::placeholder{color:#71847f!important;opacity:1}
+button.secondary,.chip:not(.active),.tradechoice label{color:#17483f!important;background:#fff!important;border-color:#c5d6d0!important}
+.navbtn{color:#405d57!important}.navbtn.active{color:#075e50!important}
+.topbar{color:#fff!important}.hero{color:#fff!important}.hero h2,.hero .eyebrow{color:#fff!important}.hero p{color:#e4f2ed!important}.side-card{color:#fff!important}.side-card p{color:#e2eee8!important}.primary{color:#fff!important}
+.status.verified{color:#205b3b!important;background:#e1f3e6!important}.status.pending{color:#355786!important;background:#e9f0fb!important}.status.rejected{color:#8c3e31!important;background:#fbe9e5!important}
+.table th{color:#526b66!important}.table td{color:#243d38!important}a{color:#087b67}
+:focus-visible{outline:3px solid #168d75!important;outline-offset:3px}
+@media(max-width:720px){.main{color:#172b29!important}.mobilebar{background:rgba(255,255,255,.97)!important}.mobilebar button{color:#526b66!important}.mobilebar button.active{color:#087b67!important}.quick-menu-panel{background:rgba(248,253,250,.98)!important}.quick-item{color:#16473f!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
