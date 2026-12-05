@@ -1180,6 +1180,188 @@ button:disabled{cursor:not-allowed;opacity:.58}
 }
 @media(prefers-reduced-motion:reduce){.temo-discovery-card,.temo-discovery-card:after,.temo-editorial-primary,.temo-editorial-secondary{transition:none!important}}
 
+
+
+/* TEMO Botswana palette refresh — bright sky blue, fertile green and warm earth.
+   Presentation-only overrides: keep the existing app structure and behaviour. */
+:root{
+ --green:#176447;--green2:#21845e;--gold:#c88b45;
+ --cream:#eef8fc;--paper:rgba(255,255,255,.94);--ink:#173443;
+ --muted:#536d79;--line:rgba(48,126,164,.20);
+ --temo-sky:#79c8ee;--temo-blue:#087db8;--temo-blue-deep:#075b8b;
+ --temo-leaf:#23845b;--temo-earth:#a96d3e;
+ --shadow:0 14px 38px rgba(20,87,119,.10)
+}
+html{background:#eef8fc}
+body{
+ color:#173443;
+ background:
+  radial-gradient(ellipse at 8% 0%,rgba(121,200,238,.45),transparent 34%),
+  radial-gradient(ellipse at 95% 18%,rgba(174,211,151,.36),transparent 31%),
+  linear-gradient(145deg,#f5fbfe 0%,#edf7f7 52%,#f8f4eb 100%);
+ background-attachment:fixed
+}
+.topbar{
+ color:#fff!important;
+ background:linear-gradient(105deg,#087db8 0%,#086da6 56%,#176b80 100%)!important;
+ border-bottom:1px solid rgba(255,255,255,.42)!important;
+ box-shadow:0 8px 28px rgba(7,91,139,.19)!important
+}
+.brandmark,.brand-home-ico{background:linear-gradient(145deg,#fff,#d8f1ff)!important;color:#075b8b!important}
+.brand small{color:#e3f5ff!important}
+.top-actions .pill,.notification-trigger,.profile-trigger{
+ color:#fff!important;background:rgba(255,255,255,.15)!important;
+ border:1px solid rgba(255,255,255,.35)!important
+}
+.avatar,.profile-avatar{background:linear-gradient(145deg,#e6f7ff,#d8f0df)!important;color:#075b8b!important}
+.sidebar{
+ color:#244454!important;background:rgba(250,254,255,.88)!important;
+ border-right:1px solid rgba(46,128,164,.16)!important;
+ box-shadow:8px 0 28px rgba(26,91,118,.035)!important
+}
+.side-label{color:#64818e!important}
+.navbtn,.mobilebar button{color:#486572!important}
+.navbtn.active,.navbtn:hover{background:linear-gradient(100deg,#dff3fc,#e7f5eb)!important;color:#075b8b!important}
+.navbtn.active{border-color:#b9e3f4!important;box-shadow:inset 3px 0 #168ac2!important}
+.side-card{background:linear-gradient(145deg,#087db8,#176b80)!important;color:#fff!important}
+.side-card p{color:#e2f4fb!important}
+.side-card button{background:#d9edb9!important;color:#20583e!important}
+.main{color:#173443}
+.eyebrow{color:#087db8!important}
+.headingrow h1,.sectionhead h2{color:#155f49!important}
+.headingrow p,.smallmuted,.location{color:#536d79!important}
+.hero{
+ color:#fff!important;
+ background:linear-gradient(120deg,#087db8 0%,#126f91 52%,#24734e 100%)!important;
+ border:1px solid rgba(255,255,255,.68)!important;
+ box-shadow:0 18px 42px rgba(7,91,139,.17)!important
+}
+.hero p{color:#effaff!important}
+.hero .primary{background:#d9edb9!important;color:#20583e!important}
+.temo-editorial-hero{border:1px solid rgba(255,255,255,.8)!important;box-shadow:0 18px 45px rgba(7,91,139,.16)!important}
+.temo-editorial-shade{
+ background:linear-gradient(90deg,rgba(4,83,130,.78),rgba(7,94,112,.48) 58%,rgba(24,91,59,.18)),
+ linear-gradient(0deg,rgba(7,66,86,.48),transparent 68%)!important
+}
+.temo-editorial-copy,.temo-editorial-copy h2,.temo-editorial-copy p,
+.temo-editorial-proof,.temo-editorial-caption{color:#fff!important;text-shadow:0 2px 14px rgba(0,42,68,.24)}
+.temo-editorial-primary{background:#d9edb9!important;color:#20583e!important}
+.temo-editorial-secondary{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1px solid rgba(255,255,255,.65)!important}
+.temo-discovery-card{background-color:#176b80!important;border:1px solid rgba(255,255,255,.82)!important;box-shadow:0 10px 28px rgba(20,87,119,.13)!important}
+.temo-discovery-card:before{background:linear-gradient(0deg,rgba(4,54,64,.78),rgba(4,54,64,.04) 78%)!important}
+.temo-discovery-card b,.temo-discovery-index,.temo-discovery-arrow{color:#fff!important;text-shadow:0 2px 10px rgba(0,35,40,.35)}
+/* Light glass surfaces: eliminate the charcoal cards that made the interface dull. */
+.panel,.card,.stat,.listing,.tradecard,.resource-card,.feed-card,.match-card,
+.profile-card,.group-card,.temo-welcome,.temo-news-section,.temo-news-card,
+.news-card,.box,.tile,.profile-display-card,.profile-accordion{
+ color:#173443!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(239,249,251,.92))!important;
+ border:1px solid rgba(75,153,184,.22)!important;
+ box-shadow:0 12px 32px rgba(20,87,119,.075),inset 0 1px 0 rgba(255,255,255,.95)!important;
+ backdrop-filter:blur(18px) saturate(125%)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(125%)!important
+}
+.panel h1,.panel h2,.panel h3,.panel h4,.panel strong,
+.card h1,.card h2,.card h3,.card h4,.card strong,
+.stat strong,.listing h3,.tradecard h3,.profile-card h1,.profile-card h2,
+.profile-card h3,.group-card h2,.group-card h3,.resource-card h3,
+.feed-card h3,.match-card h3,.profile-accordion summary{
+ color:#155f49!important
+}
+.panel p,.panel label,.panel small,.panel li,.card p,.card label,
+.listing p,.tradecard p,.profile-card p,.group-card p,.resource-card p,
+.feed-card p,.match-card p,.profile-display-meta,.profile-display-bio{
+ color:#536d79!important
+}
+.stat .label,.stat small,.cat,.listingfoot,.price small{color:#536d79!important}
+.stat strong,.price strong{color:#155f49!important}
+.listingvisual{background-color:#e4f2e8!important}
+.listingvisual.green{background-color:#dff0df!important}
+.listingvisual.gold{background-color:#fbf0d9!important}
+.listingvisual.blue{background-color:#dff2fb!important}
+.badge{background:#fff!important;color:#176447!important;border:1px solid #d8e9dc}
+.tradebadge{background:#e2f3e8!important;color:#176447!important}
+.sellericon{background:#e0f0e7!important;color:#176447!important}
+.primary{background:linear-gradient(110deg,#087db8,#086a9d)!important;color:#fff!important;box-shadow:0 7px 18px rgba(8,125,184,.18)!important}
+.primary:hover{background:linear-gradient(110deg,#076da4,#155f49)!important}
+.secondary,.textbtn,.temo-link,.chip{
+ color:#155f49!important;background:rgba(255,255,255,.92)!important;
+ border:1px solid rgba(65,143,168,.24)!important
+}
+.chip.active{background:#087db8!important;color:#fff!important;border-color:#087db8!important}
+.search,.select,.field input,.field select,.field textarea{
+ color:#173443!important;background:#fff!important;border:1px solid #c7dfe9!important
+}
+.field label{color:#315565!important}
+.search::placeholder,.field input::placeholder,.field textarea::placeholder{color:#78909a!important;opacity:1}
+.search:focus,.field input:focus,.field select:focus,.field textarea:focus{
+ border-color:#168ac2!important;box-shadow:0 0 0 3px rgba(22,138,194,.14)!important
+}
+.table th{color:#536d79!important}
+.table td{color:#294b59!important}
+.table th,.table td{border-bottom-color:#dceaf0!important}
+.status{background:#fbf0d9!important;color:#805a25!important}
+.status.verified{background:#e0f2e5!important;color:#176447!important}
+.status.pending{background:#e4f2fb!important;color:#075b8b!important}
+.status.rejected{background:#fae8e2!important;color:#944b36!important}
+.notice{background:#fff5df!important;border-color:#edd9ad!important;color:#684f2d!important}
+.empty{background:#f8fcfd!important;border-color:#bfd9e3!important;color:#536d79!important}
+.empty strong{color:#155f49!important}
+.modalback{background:rgba(7,54,76,.55)!important}
+.modal{background:rgba(250,254,255,.98)!important;color:#173443!important;border:1px solid #fff!important;box-shadow:0 25px 70px rgba(7,54,76,.25)!important}
+.modal h2{color:#155f49!important}.modal p{color:#536d79!important}
+.close{background:#e4f2f8!important;color:#075b8b!important}
+.toast{background:#075b8b!important;color:#fff!important}
+/* Menus and account/profile controls must remain light with readable dark labels. */
+.profile-menu,.dropdown-menu,.notification-panel,.popover,.menu-panel,[role="menu"],
+.quick-menu-panel,.mobilebar{
+ color:#173443!important;background:rgba(250,254,255,.97)!important;
+ border:1px solid rgba(75,153,184,.25)!important;
+ box-shadow:0 16px 42px rgba(20,87,119,.17)!important;
+ backdrop-filter:blur(24px) saturate(145%)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(145%)!important
+}
+.profile-menu button,.dropdown-menu button,[role="menu"] button,
+.navbtn,.mobilebar button{color:#315565!important}
+.profile-menu button:hover,.dropdown-menu button:hover,[role="menu"] button:hover{
+ background:#e4f3fa!important;color:#075b8b!important
+}
+.quick-menu-heading{color:#155f49!important}
+.quick-menu-heading span+span{color:#536d79!important}
+.quick-item{background:linear-gradient(145deg,#fff,#e8f5f9)!important;color:#155f49!important;border-color:#d6eaf1!important}
+.quick-item span{background:#e0f1f8!important;color:#087db8!important}
+.quick-item b{color:#315565!important}
+.quick-item.active{background:linear-gradient(145deg,#e0f2e5,#fff)!important;border-color:#9bcdb0!important}
+.quick-menu-trigger{background:linear-gradient(145deg,#087db8,#176b80)!important}
+.mobilebar{border-top:1px solid #d5e7ee!important}
+.mobilebar button.active{color:#087db8!important}
+/* Client profile: explicit contrast, warm earth accents and clean information hierarchy. */
+.profile-display-card{
+ background:linear-gradient(145deg,#fff 0%,#f0f8fb 62%,#f1f7ed 100%)!important;
+ border:1px solid #cfe4eb!important;box-shadow:0 14px 34px rgba(20,87,119,.10)!important
+}
+.profile-display-cover{
+ background:radial-gradient(circle at 83% 20%,rgba(217,237,185,.78),transparent 25%),
+ linear-gradient(115deg,#087db8 0%,#176f83 56%,#28734e 100%)!important
+}
+.profile-display-avatar{border-color:#fff!important;background:linear-gradient(145deg,#dff3fb,#dcefdc)!important;color:#075b8b!important}
+.profile-display-name{color:#155f49!important}
+.profile-display-meta{color:#496775!important}
+.profile-display-bio{color:#294b59!important}
+.profile-display-tags span{background:#e4f3e9!important;border-color:#c6e2cf!important;color:#176447!important}
+.profile-display-body,.profile-display-top{color:#173443!important}
+.profile-accordion{background:#fff!important}
+.profile-accordion summary{color:#155f49!important}
+.profile-accordion-body{color:#315565!important}
+@media(max-width:720px){
+ .mobilebar{background:rgba(250,254,255,.97)!important}
+ .quick-menu-panel{background:rgba(250,254,255,.97)!important}
+ .profile-menu{background:rgba(250,254,255,.98)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .navbtn,.listing,.stat,.panel,.primary{transition:none!important}
+}
+
 </style>
 </head>
 <body>
